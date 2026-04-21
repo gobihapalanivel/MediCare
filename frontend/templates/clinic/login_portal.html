@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Clinical Portal Login{% endblock %}
+
+{% block content %}
+<section class="login-stage page-login">
+    <article class="login-card">
+        <header class="login-head">
+            <div class="login-brand">
+                <span class="login-badge">+</span>
+                <strong>MEDICARE</strong>
+            </div>
+            <h1>Clinical Portal</h1>
+            <p>Secure Access for Medical Professionals</p>
+        </header>
+
+        <div class="role-block">
+            <label>Select Access Role</label>
+            <div class="role-grid">
+                {% for role in roles %}
+                    <button type="button" class="role-pill {% if forloop.first %}is-active{% endif %}">{{ role }}</button>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if messages %}
+            <div class="field-block">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'portal_login' %}">
+            {% csrf_token %}
+            <div class="field-block">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" value="{{ submitted_username }}" autocomplete="username" required />
+            </div>
+
+            <div class="field-block">
+                <label for="password">Security Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required />
+            </div>
+
+            <div class="login-row">
+                <label class="device-check"><input type="checkbox" disabled /> Trust this device</label>
+                <a href="{% url 'password_reset' %}">Reset Credentials</a>
+            </div>
+
+            <button type="submit" class="dark-btn login-submit">Authorize Session</button>
+        </form>
+
+        <footer class="login-footer">
+            <p>This is a secure clinical portal. Unauthorized access is prohibited and subject to institutional auditing.</p>
+            <span>HIPAA Compliant</span>
+        </footer>
+    </article>
+</section>
+{% endblock %}

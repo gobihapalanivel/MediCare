@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Directory{% endblock %}
+
+{% block content %}
+<section class="page-wrap">
+    <h1>{{ page_title }}</h1>
+    <p class="muted">{{ page_summary }}</p>
+    <article class="clean-card">
+        <h3>Patient Records</h3>
+        <table class="simple-table">
+            <thead><tr><th>ID</th><th>Name</th><th>Contact</th><th>Last Visit</th></tr></thead>
+            <tbody>{% for row in directory_rows %}<tr><td>{{ row.patient_id }}</td><td>{{ row.name }}</td><td>{{ row.contact }}</td><td>{{ row.last_visit }}</td></tr>{% endfor %}</tbody>
+        </table>
+    </article>
+</section>
+{% endblock %}

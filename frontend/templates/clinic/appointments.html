@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Appointment Scheduler{% endblock %}
+
+{% block content %}
+<section class="page-wrap">
+    <h1>{{ page_title }}</h1>
+    <p class="muted">{{ page_summary }}</p>
+    <article class="clean-card">
+        <h3>Book Appointment</h3>
+        <div class="simple-grid-2">
+            <input type="text" value="{{ selected_patient }}" />
+            <input type="text" value="{{ selected_doctor }}" />
+            <select>{% for day in scheduler_days %}<option>{{ day }}</option>{% endfor %}</select>
+            <select>{% for slot in available_slots %}<option>{{ slot }}</option>{% endfor %}</select>
+        </div>
+    </article>
+</section>
+{% endblock %}

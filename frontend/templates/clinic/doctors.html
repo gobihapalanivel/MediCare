@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Doctors Directory{% endblock %}
+
+{% block content %}
+<section class="page-wrap">
+    <h1>{{ page_title }}</h1>
+    <p class="muted">{{ page_summary }}</p>
+    <div class="cards-4">
+        <article class="clean-card"><h3>Total Physicians</h3><p class="big">{{ doctor_count }}</p></article>
+        <article class="clean-card"><h3>On Duty</h3><p class="big">{{ on_duty_count }}</p></article>
+        <article class="clean-card"><h3>Surgery Slots</h3><p class="big">{{ surgery_slots }}</p></article>
+        <article class="clean-card"><h3>Average Wait</h3><p class="big">{{ average_wait }}</p></article>
+    </div>
+    <article class="clean-card">
+        <h3>Doctors</h3>
+        <ul class="simple-list">{% for doctor in doctor_cards %}<li>{{ doctor.name }} - {{ doctor.specialty }} - {{ doctor.status_label }}</li>{% endfor %}</ul>
+    </article>
+</section>
+{% endblock %}

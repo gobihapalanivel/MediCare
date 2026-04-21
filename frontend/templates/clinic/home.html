@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Medicare Home{% endblock %}
+
+{% block content %}
+<section class="home-hero">
+    <div class="home-hero-copy">
+        <p class="home-kicker">Medicare Management Platform</p>
+        <h1>Connected care for clinics, staff, and patients.</h1>
+        <p class="muted">Manage appointments, records, and operations from one secure workspace designed for clinical teams.</p>
+        <div class="home-actions">
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="auth-btn primary-home-btn">Open Dashboard</a>
+            {% else %}
+                <a href="{% url 'portal_login' %}" class="auth-btn primary-home-btn">Sign In</a>
+            {% endif %}
+            <a href="{% url 'password_reset' %}" class="auth-btn">Reset Credentials</a>
+        </div>
+    </div>
+    <div class="home-hero-stats">
+        <article class="clean-card"><h3>Centralized Records</h3><p class="muted">Keep patient data, visits, and follow-ups organized.</p></article>
+        <article class="clean-card"><h3>Smarter Scheduling</h3><p class="muted">See availability instantly and reduce booking conflicts.</p></article>
+        <article class="clean-card"><h3>Role-Based Access</h3><p class="muted">Give each team member access to the right tools.</p></article>
+    </div>
+</section>
+{% endblock %}

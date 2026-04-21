@@ -1,0 +1,209 @@
+/* React-friendly design layer: utility classes and page theming that can be reused in JSX. */
+:root {
+    --ui-radius-sm: 10px;
+    --ui-radius-md: 14px;
+    --ui-radius-lg: 18px;
+    --ui-ease: 220ms ease;
+    --ui-focus: 0 0 0 3px rgba(95, 111, 220, 0.24);
+}
+
+[data-react],
+.react-surface,
+.react-layout,
+.react-card {
+    box-sizing: border-box;
+}
+
+.react-layout {
+    display: grid;
+    gap: 16px;
+}
+
+.react-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.react-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.react-card {
+    border-radius: var(--ui-radius-lg);
+    border: 1px solid rgba(39, 28, 26, 0.08);
+    background: #ffffff;
+    box-shadow: 0 14px 28px rgba(24, 17, 15, 0.06);
+}
+
+.react-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+.react-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: var(--ui-radius-sm);
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform var(--ui-ease), box-shadow var(--ui-ease), background var(--ui-ease);
+}
+
+.react-btn:hover {
+    transform: translateY(-1px);
+}
+
+.react-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--ui-focus);
+}
+
+.react-btn-primary {
+    background: #4e050d;
+    color: #fff;
+    box-shadow: 0 10px 18px rgba(78, 5, 13, 0.2);
+}
+
+.react-btn-ghost {
+    background: #fff;
+    border: 1px solid #ece7e3;
+    color: #3e2724;
+}
+
+.react-btn-soft {
+    background: #efeff5;
+    color: #525b70;
+}
+
+.react-input {
+    width: 100%;
+    min-height: 42px;
+    border-radius: var(--ui-radius-sm);
+    border: 1px solid #e7e2dd;
+    padding: 10px 12px;
+    background: #fff;
+    color: #1f1b1a;
+}
+
+.react-input:focus-visible {
+    outline: none;
+    box-shadow: var(--ui-focus);
+    border-color: #8e9de6;
+}
+
+.react-pill-status-ok {
+    background: #e7f8eb;
+    color: #2aa35a;
+}
+
+.react-pill-status-warn {
+    background: #fff2df;
+    color: #b47422;
+}
+
+.react-pill-status-alert {
+    background: #fdecec;
+    color: #d13e3e;
+}
+
+.react-animate-in {
+    animation: react-fade-slide 380ms ease both;
+}
+
+@keyframes react-fade-slide {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-dashboard .insight-card-large,
+.page-reports .insight-card-large {
+    position: relative;
+    overflow: hidden;
+}
+
+.page-dashboard .insight-card-large::after,
+.page-reports .insight-card-large::after {
+    content: "";
+    position: absolute;
+    right: -28px;
+    top: -30px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+}
+
+.page-patients .policy-tile:hover,
+.page-appointments .doctor-pick:hover,
+.page-doctors .doctor-card:hover,
+.page-records .followup-item:hover,
+.page-reports .activity-row:hover {
+    transform: translateY(-2px);
+    transition: transform var(--ui-ease), box-shadow var(--ui-ease);
+    box-shadow: 0 12px 24px rgba(24, 17, 15, 0.08);
+}
+
+.page-appointments .slot-cell,
+.page-records .heat-cell,
+.page-patients .result-chip,
+.page-doctors .doctor-card,
+.page-dashboard .metric-card,
+.page-reports .metric-card {
+    transition: background var(--ui-ease), border-color var(--ui-ease), transform var(--ui-ease);
+}
+
+.page-appointments .slot-cell:hover {
+    border-color: #8c97b3;
+}
+
+.page-records .followup-item.high {
+    border-left: 3px solid #4e050d;
+}
+
+.page-records .followup-item.medium {
+    border-left: 3px solid #f5a95a;
+}
+
+.page-records .followup-item.low {
+    border-left: 3px solid #7ce1a2;
+}
+
+.page-doctors .avatar,
+.page-dashboard .staff-avatar,
+.page-reports .staff-avatar {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 760px) {
+    .react-row {
+        flex-wrap: wrap;
+    }
+
+    .react-btn,
+    .react-input {
+        width: 100%;
+    }
+}

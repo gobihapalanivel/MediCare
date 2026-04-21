@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<section class="page-wrap">
+    <h1>{{ page_title }}</h1>
+    <p class="muted">{{ page_summary }}</p>
+    <div class="cards-4">
+        <article class="clean-card"><h3>Today's Appointments</h3><p class="big">{{ today_appointments }}</p></article>
+        <article class="clean-card"><h3>New Patients</h3><p class="big">{{ new_patients }}</p></article>
+        <article class="clean-card"><h3>Available Doctors</h3><p class="big">{{ on_duty_count }}</p></article>
+        <article class="clean-card"><h3>Pending Bills</h3><p class="big">{{ pending_bills }}</p></article>
+    </div>
+    <article class="clean-card">
+        <h3>System Alert</h3>
+        <p>{{ system_alert_title }}</p>
+        <p class="muted">{{ system_alert_body }}</p>
+    </article>
+</section>
+{% endblock %}

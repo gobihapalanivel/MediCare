@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Intake & Registration{% endblock %}
+
+{% block content %}
+<section class="page-wrap">
+    <h1>{{ page_title }}</h1>
+    <p class="muted">{{ page_summary }}</p>
+    <article class="clean-card">
+        <h3>Quick Registration</h3>
+        <div class="simple-grid-2">
+            <input type="text" placeholder="Full name" />
+            <input type="text" placeholder="Patient ID" />
+            <input type="text" placeholder="Date of birth" />
+            <input type="text" placeholder="Assigned doctor" />
+        </div>
+    </article>
+    <article class="clean-card">
+        <h3>Recent Records</h3>
+        <ul class="simple-list">{% for record in recent_records %}<li>{{ record.name }} - {{ record.status }} - {{ record.time }}</li>{% endfor %}</ul>
+    </article>
+</section>
+{% endblock %}

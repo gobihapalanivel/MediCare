@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Clinical Intelligence{% endblock %}
+
+{% block content %}
+<section class="page-wrap">
+    <h1>{{ page_title }}</h1>
+    <p class="muted">{{ page_summary }}</p>
+    <div class="cards-3">
+        <article class="clean-card"><h3>Staff Utilization</h3><p class="big">{{ staff_utilization }}</p></article>
+        <article class="clean-card"><h3>Total Revenue</h3><p class="big">{{ revenue_total }}</p></article>
+        <article class="clean-card"><h3>Satisfaction</h3><p class="big">{{ satisfaction_score }}</p></article>
+    </div>
+</section>
+{% endblock %}
