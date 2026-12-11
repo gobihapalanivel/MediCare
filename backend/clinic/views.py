@@ -176,21 +176,33 @@ def _build_available_slots(doctor_user=None, day=None):
     slots = []
 
     busy_slots = set()
-    queryset = Appointment.objects.filter(scheduled_at__date=day, status__in=["scheduled", "arrived", "completed"])
+    queryset = Appointment.objects.filter(
+        scheduled_at__date=day,
+        status__in=["scheduled", "arrived", "completed"]
+    )
+
     if doctor_user is not None:
         queryset = queryset.filter(doctor=doctor_user)
 
     for appointment in queryset.only("scheduled_at"):
-        busy_slots.add(appointment.scheduled_at.strftime("%H:%M"))
+        busy_slots.add(
+            timezone.localtime(
+                appointment.scheduled_at
+            ).strftime("%H:%M")
+        )
 
     current_hour = start_hour
     current_minute = 0
+
     while current_hour < end_hour:
         slot_time = time(current_hour, current_minute)
         label = slot_time.strftime("%H:%M")
+
         if label not in busy_slots:
             slots.append(label)
+
         current_minute += slot_minutes
+
         if current_minute >= 60:
             current_hour += 1
             current_minute = 0
