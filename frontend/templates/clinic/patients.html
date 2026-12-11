@@ -1,23 +1,136 @@
+
 {% extends "base.html" %}
 
 {% block title %}Patient Intake & Registration{% endblock %}
 
 {% block content %}
+
 <section class="page-wrap">
+
     <h1>{{ page_title }}</h1>
     <p class="muted">{{ page_summary }}</p>
+
+    <!-- Patient Registration Form -->
     <article class="clean-card">
-        <h3>Quick Registration</h3>
-        <div class="simple-grid-2">
-            <input type="text" placeholder="Full name" />
-            <input type="text" placeholder="Patient ID" />
-            <input type="text" placeholder="Date of birth" />
-            <input type="text" placeholder="Assigned doctor" />
-        </div>
+
+        <h3>Patient Registration</h3>
+
+        <p class="muted">
+            Enter the patient's personal and contact information.
+            Fields marked with * are required.
+        </p>
+
+        <form method="POST" action="{% url 'patients' %}">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="simple-grid-2">
+
+                <div>
+                    <label for="{{ form.first_name.id_for_label }}">
+                        First Name *
+                    </label>
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+
+                <div>
+                    <label for="{{ form.last_name.id_for_label }}">
+                        Last Name *
+                    </label>
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+
+                <div>
+                    <label for="{{ form.date_of_birth.id_for_label }}">
+                        Date of Birth
+                    </label>
+                    {{ form.date_of_birth }}
+                    {{ form.date_of_birth.errors }}
+                </div>
+
+                <div>
+                    <label for="{{ form.gender.id_for_label }}">
+                        Gender
+                    </label>
+                    {{ form.gender }}
+                    {{ form.gender.errors }}
+                </div>
+
+                <div>
+                    <label for="{{ form.phone_number.id_for_label }}">
+                        Phone Number
+                    </label>
+                    {{ form.phone_number }}
+                    {{ form.phone_number.errors }}
+                </div>
+
+                <div>
+                    <label for="{{ form.national_id.id_for_label }}">
+                        National ID (NIC)
+                    </label>
+                    {{ form.national_id }}
+                    {{ form.national_id.errors }}
+                </div>
+
+            </div>
+
+            <div style="margin-top: 20px;">
+                <label for="{{ form.address.id_for_label }}">
+                    Address
+                </label>
+                {{ form.address }}
+                {{ form.address.errors }}
+            </div>
+
+            <div style="margin-top: 20px; display: flex; gap: 12px;">
+
+                <button type="submit">
+                    Register Patient
+                </button>
+
+                <a href="{% url 'patients' %}">
+                    Clear Form
+                </a>
+
+                <a href="{% url 'patient_directory' %}">
+                    View Patient Directory
+                </a>
+
+            </div>
+
+        </form>
+
     </article>
+
+    <!-- Recent Patient Records -->
     <article class="clean-card">
-        <h3>Recent Records</h3>
-        <ul class="simple-list">{% for record in recent_records %}<li>{{ record.name }} - {{ record.status }} - {{ record.time }}</li>{% endfor %}</ul>
+
+        <h3>Recent Patient Records</h3>
+
+        <ul class="simple-list">
+
+            {% for record in recent_records %}
+
+                <li>
+                    {{ record.name }} -
+                    {{ record.status }} -
+                    {{ record.time }}
+                </li>
+
+            {% empty %}
+
+                <li>No patient records available.</li>
+
+            {% endfor %}
+
+        </ul>
+
     </article>
+
 </section>
+
 {% endblock %}

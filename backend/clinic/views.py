@@ -10,6 +10,7 @@ from django.utils import timezone
 from django.shortcuts import redirect, render
 
 from .models import Appointment, MedicalRecord, Patient, StaffProfile
+from .forms import PatientForm
 from .services.insights import get_follow_up_patients, get_peak_hours
 
 
@@ -278,13 +279,33 @@ def dashboard(request):
 
 @role_required("admin", "receptionist")
 def patients(request):
+
+    if request.method == "POST":
+        form = PatientForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(
+                request,
+                "Patient registered successfully."
+            )
+
+            return redirect("patient_directory")
+
+    else:
+        form = PatientForm()
+
     recent_records = []
+
     for patient in Patient.objects.order_by("-updated_at")[:3]:
         recent_records.append(
             {
                 "name": patient.full_name,
                 "status": "Updated",
-                "time": patient.updated_at.strftime("%b %d, %H:%M"),
+                "time": timezone.localtime(
+                    patient.updated_at
+                ).strftime("%b %d, %H:%M"),
             }
         )
 
@@ -293,20 +314,16 @@ def patients(request):
         "patients",
         "Patient Registry",
         "Patient Intake & Registration",
-        "Enroll a new patient into the Medicare Management network. Ensure all clinical fields are verified against primary records.",
+        "Register and manage patient information.",
     )
+
     context.update(
         {
-            "registration_velocity": f"{min(Patient.objects.count() * 4, 100)}%",
-            "velocity_trend": "Based on patient updates",
+            "form": form,
             "recent_records": recent_records,
-            "policy_options": [
-                {"part_label": "PART A", "title": "Hospital Care", "subtitle": "Standard inpatient hospital coverage and skilled nursing."},
-                {"part_label": "PART B", "title": "Medical Ins.", "subtitle": "Outpatient care, medical supplies, and preventive services."},
-                {"part_label": "PART D", "title": "Drug Coverage", "subtitle": "Prescription drug benefits and specialized medication."},
-            ],
         }
     )
+
     return render(request, "clinic/patients.html", context)
 
 
