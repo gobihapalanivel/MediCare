@@ -1,26 +1,274 @@
-{% extends "base.html" %}
 
-{% block title %}Medicare Home{% endblock %}
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
 
 {% block content %}
-<section class="home-hero">
-    <div class="home-hero-copy">
-        <p class="home-kicker">Medicare Management Platform</p>
-        <h1>Connected care for clinics, staff, and patients.</h1>
-        <p class="muted">Manage appointments, records, and operations from one secure workspace designed for clinical teams.</p>
-        <div class="home-actions">
-            {% if user.is_authenticated %}
-                <a href="{% url 'dashboard' %}" class="auth-btn primary-home-btn">Open Dashboard</a>
-            {% else %}
-                <a href="{% url 'portal_login' %}" class="auth-btn primary-home-btn">Sign In</a>
-            {% endif %}
-            <a href="{% url 'password_reset' %}" class="auth-btn">Reset Credentials</a>
+
+<section class="med-home">
+
+    <!-- Hero Section -->
+
+    <div class="med-home-hero">
+
+        <div class="med-home-copy animate-slide-up">
+
+            <span class="home-tag">
+                INTELLIGENT CLINIC MANAGEMENT
+            </span>
+
+            <h1>
+                Better workflows.
+                <span>Better care.</span>
+            </h1>
+
+            <p>
+                Manage patients, appointments and clinical
+                records through one connected workspace
+                designed for healthcare professionals.
+            </p>
+
+            <div class="med-home-actions">
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'dashboard' %}"
+                       class="btn btn-primary">
+                        Open Dashboard
+                    </a>
+
+                {% else %}
+
+                    <a href="{% url 'portal_login' %}"
+                       class="btn btn-primary">
+                        Get Started &rarr;
+                    </a>
+
+                    <a href="#features"
+                       class="btn btn-outline">
+                        Explore Features
+                    </a>
+
+                {% endif %}
+
+            </div>
+
         </div>
+
+        <div class="med-home-art">
+
+            <div class="home-art-circle"></div>
+
+            <img
+                src="{% static 'images/illustrations/landing-healthcare.png' %}"
+                alt="3D healthcare professional illustration"
+                class="med-home-illustration animate-float"
+                width="512"
+                height="512">
+
+        </div>
+
     </div>
-    <div class="home-hero-stats">
-        <article class="clean-card"><h3>Centralized Records</h3><p class="muted">Keep patient data, visits, and follow-ups organized.</p></article>
-        <article class="clean-card"><h3>Smarter Scheduling</h3><p class="muted">See availability instantly and reduce booking conflicts.</p></article>
-        <article class="clean-card"><h3>Role-Based Access</h3><p class="muted">Give each team member access to the right tools.</p></article>
-    </div>
+
+
+    <!-- Features Section -->
+
+    <section class="med-home-features" id="features">
+
+        <div class="home-section-heading">
+
+            <span class="section-label">
+                BUILT FOR HEALTHCARE
+            </span>
+
+            <h2>Everything your clinic needs</h2>
+
+            <p>
+                Simplify everyday clinical operations
+                with a connected management platform.
+            </p>
+
+        </div>
+
+        <div class="home-feature-grid">
+
+            <!-- Patient Management -->
+
+            <article class="home-feature-card hover-lift">
+
+                <img
+                    src="{% static 'images/illustrations/patient-registration.png' %}"
+                    alt=""
+                    width="100"
+                    height="100"
+                    loading="lazy">
+
+                <h3>Patient Management</h3>
+
+                <p>
+                    Register patients and organize their
+                    personal information in one place.
+                </p>
+
+            </article>
+
+
+            <!-- Appointment Management -->
+
+            <article class="home-feature-card hover-lift">
+
+                <img
+                    src="{% static 'images/illustrations/appointment-calendar.png' %}"
+                    alt=""
+                    width="100"
+                    height="100"
+                    loading="lazy">
+
+                <h3>Appointment Scheduling</h3>
+
+                <p>
+                    View doctor availability and manage
+                    daily clinic appointments.
+                </p>
+
+            </article>
+
+
+            <!-- Medical Records -->
+
+            <article class="home-feature-card hover-lift">
+
+                <img
+                    src="{% static 'images/illustrations/medical-records.png' %}"
+                    alt=""
+                    width="100"
+                    height="100"
+                    loading="lazy">
+
+                <h3>Clinical Records</h3>
+
+                <p>
+                    Access patient medical records,
+                    consultations and visit history.
+                </p>
+
+            </article>
+
+
+            <!-- Doctor Management -->
+
+            <article class="home-feature-card hover-lift">
+
+                <img
+                    src="{% static 'images/illustrations/doctor-management.png' %}"
+                    alt=""
+                    width="100"
+                    height="100"
+                    loading="lazy">
+
+                <h3>Doctor Management</h3>
+
+                <p>
+                    View registered medical professionals
+                    and their clinic assignments.
+                </p>
+
+            </article>
+
+
+            <!-- Reports -->
+
+            <article class="home-feature-card hover-lift">
+
+                <img
+                    src="{% static 'images/illustrations/clinical-reports.png' %}"
+                    alt=""
+                    width="100"
+                    height="100"
+                    loading="lazy">
+
+                <h3>Clinical Insights</h3>
+
+                <p>
+                    Understand clinic activity through
+                    operational reports and analytics.
+                </p>
+
+            </article>
+
+
+            <!-- Access Control -->
+
+            <article class="home-feature-card hover-lift">
+
+                <img
+                    src="{% static 'images/illustrations/login-security.png' %}"
+                    alt=""
+                    width="100"
+                    height="100"
+                    loading="lazy">
+
+                <h3>Role-Based Access</h3>
+
+                <p>
+                    Provide administrators, doctors and
+                    receptionists with role-specific tools.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- Call to Action -->
+
+    <section class="home-cta">
+
+        <div>
+            <h2>One workspace. Connected care.</h2>
+
+            <p>
+                Access your Medicare clinic workspace.
+            </p>
+        </div>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'dashboard' %}"
+               class="home-cta-button">
+                Open Dashboard &rarr;
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'portal_login' %}"
+               class="home-cta-button">
+                Staff Portal &rarr;
+            </a>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer class="med-home-footer">
+
+        <strong>medicare.</strong>
+
+        <p>Intelligent Clinic Management System</p>
+
+        <small>
+            &copy; {% now "Y" %} Medicare.
+            All rights reserved.
+        </small>
+
+    </footer>
+
 </section>
+
 {% endblock %}

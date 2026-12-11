@@ -1,60 +1,178 @@
-{% extends "base.html" %}
 
-{% block title %}Clinical Portal Login{% endblock %}
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Staff Login{% endblock %}
 
 {% block content %}
-<section class="login-stage page-login">
-    <article class="login-card">
-        <header class="login-head">
-            <div class="login-brand">
-                <span class="login-badge">+</span>
-                <strong>MEDICARE</strong>
-            </div>
-            <h1>Clinical Portal</h1>
-            <p>Secure Access for Medical Professionals</p>
-        </header>
 
-        <div class="role-block">
-            <label>Select Access Role</label>
-            <div class="role-grid">
-                {% for role in roles %}
-                    <button type="button" class="role-pill {% if forloop.first %}is-active{% endif %}">{{ role }}</button>
-                {% endfor %}
-            </div>
+<section class="med-login-page">
+
+    <!-- Branding and Illustration -->
+
+    <div class="med-login-visual">
+
+        <div class="med-login-brand">
+            medicare.
         </div>
 
-        {% if messages %}
-            <div class="field-block">
-                {% for message in messages %}
-                    <p>{{ message }}</p>
-                {% endfor %}
+        <img
+            src="{% static 'images/illustrations/login-security.png' %}"
+            class="med-login-illustration animate-float"
+            alt=""
+            width="512"
+            height="512">
+
+        <div class="med-login-intro">
+
+            <h2>Care with confidence.</h2>
+
+            <p>
+                One connected workspace for
+                healthcare professionals.
+            </p>
+
+        </div>
+
+        <small class="med-login-caption">
+            INTELLIGENT CLINIC MANAGEMENT
+        </small>
+
+    </div>
+
+
+    <!-- Authentication Panel -->
+
+    <div class="med-login-panel">
+
+        <div class="med-login-content animate-slide-up">
+
+            <span class="section-label">
+                STAFF PORTAL
+            </span>
+
+            <h1>Welcome back</h1>
+
+            <p class="page-description">
+                Sign in to your clinic workspace.
+            </p>
+
+
+            <!-- Authentication Errors -->
+
+            {% for message in messages %}
+
+                <div class="alert alert-{{ message.tags }}"
+                     role="alert">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+
+            <!-- Login Form -->
+
+            <form method="post"
+                  action="{% url 'portal_login' %}"
+                  class="med-login-form">
+
+                {% csrf_token %}
+
+                <div class="form-field">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        class="form-control"
+                        placeholder="Enter your username"
+                        value="{{ submitted_username }}"
+                        autocomplete="username"
+                        required>
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="med-password-field">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            id="password-toggle"
+                            class="med-password-toggle"
+                            aria-controls="password"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                            hidden>
+
+                            Show
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="med-login-options">
+
+                    <a href="{% url 'password_reset' %}">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <button type="submit"
+                        class="btn btn-primary med-signin-btn">
+
+                    Sign In
+
+                </button>
+
+            </form>
+
+
+            <!-- Footer -->
+
+            <div class="med-login-footer">
+
+                <p>
+                    Authorized clinic personnel only.
+                </p>
+
+                <a href="{% url 'home' %}">
+                    &larr; Back to home
+                </a>
+
             </div>
-        {% endif %}
 
-        <form method="post" action="{% url 'portal_login' %}">
-            {% csrf_token %}
-            <div class="field-block">
-                <label for="username">Username</label>
-                <input id="username" name="username" type="text" value="{{ submitted_username }}" autocomplete="username" required />
-            </div>
+        </div>
 
-            <div class="field-block">
-                <label for="password">Security Password</label>
-                <input id="password" name="password" type="password" autocomplete="current-password" required />
-            </div>
+    </div>
 
-            <div class="login-row">
-                <label class="device-check"><input type="checkbox" disabled /> Trust this device</label>
-                <a href="{% url 'password_reset' %}">Reset Credentials</a>
-            </div>
-
-            <button type="submit" class="dark-btn login-submit">Authorize Session</button>
-        </form>
-
-        <footer class="login-footer">
-            <p>This is a secure clinical portal. Unauthorized access is prohibited and subject to institutional auditing.</p>
-            <span>HIPAA Compliant</span>
-        </footer>
-    </article>
 </section>
+
+<script src="{% static 'js/login.js' %}" defer></script>
+
 {% endblock %}

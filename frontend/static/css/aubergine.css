@@ -1,0 +1,1658 @@
+
+/* ==================================================
+   MEDICARE — INTELLIGENT CLINIC MANAGEMENT SYSTEM
+   Design System: Premium Aubergine
+   Version: 1.0
+   ================================================== */
+
+
+/* ==================================================
+   01. DESIGN TOKENS
+   ================================================== */
+
+:root {
+
+    /* Brand colours */
+    --primary: #41214E;
+    --primary-dark: #24162C;
+    --primary-hover: #60396E;
+    --accent: #60396E;
+
+    /* Backgrounds */
+    --background: #F6F3F7;
+    --surface: #FFFFFF;
+    --surface-soft: #E7DDEB;
+    --surface-hover: #F0E9F3;
+
+    /* Typography colours */
+    --text-primary: #24162C;
+    --text-secondary: #716478;
+    --text-light: #FFFFFF;
+    --text-inverse-muted: #D8C9E0;
+
+    /* Borders */
+    --border-color: #E7DDEB;
+    --input-border: #CFC1D6;
+
+    /* Functional status colours */
+    --success: #287A50;
+    --success-bg: #E8F5ED;
+
+    --warning: #976019;
+    --warning-bg: #FFF3DF;
+
+    --danger: #B33A45;
+    --danger-bg: #FCEBED;
+
+    /* Typography */
+    --font-family: "Plus Jakarta Sans", Arial, sans-serif;
+
+    --font-xs: 0.75rem;
+    --font-sm: 0.875rem;
+    --font-base: 0.95rem;
+    --font-lg: 1.125rem;
+    --font-xl: 1.5rem;
+    --font-2xl: 2rem;
+
+    /* Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+
+    /* Border radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(36, 22, 44, 0.04);
+    --shadow-md: 0 8px 24px rgba(36, 22, 44, 0.07);
+    --shadow-lg: 0 16px 40px rgba(36, 22, 44, 0.10);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+
+    /* Layout */
+    --sidebar-width: 250px;
+    --header-height: 72px;
+
+    /* Existing stylesheet compatibility */
+    --page-bg: var(--background);
+    --panel: var(--surface);
+    --panel-soft: var(--surface-soft);
+    --ink: var(--text-primary);
+    --muted: var(--text-secondary);
+    --border: var(--border-color);
+    --maroon: var(--primary);
+    --maroon-deep: var(--primary-dark);
+    --sidebar: var(--primary-dark);
+    --shadow: var(--shadow-md);
+    --ui-focus: 0 0 0 3px rgba(96, 57, 110, 0.15);
+}
+
+
+/* ==================================================
+   02. GLOBAL STYLES
+   ================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--surface-soft);
+    color: var(--primary-dark);
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   03. TYPOGRAPHY UTILITIES
+   ================================================== */
+
+.text-primary {
+    color: var(--primary);
+}
+
+.text-secondary,
+.muted {
+    color: var(--text-secondary);
+}
+
+.text-success {
+    color: var(--success);
+}
+
+.text-danger {
+    color: var(--danger);
+}
+
+.page-heading {
+    margin: 0;
+    font-size: clamp(1.65rem, 3vw, 2.1rem);
+    font-weight: 800;
+}
+
+.page-description {
+    margin: 6px 0 0;
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: var(--font-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+
+/* ==================================================
+   04. BUTTON COMPONENTS
+   ================================================== */
+
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-outline,
+.primary-btn,
+.dark-btn,
+.auth-btn,
+.react-btn-primary,
+.primary-home-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 44px;
+    height: auto;
+    padding: 11px 18px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-size: var(--font-sm);
+    font-weight: 700;
+
+    transition:
+        background var(--transition-normal),
+        border-color var(--transition-normal),
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.btn-primary,
+.primary-btn,
+.dark-btn,
+.react-btn-primary,
+.primary-home-btn,
+.clean-card form button[type="submit"] {
+
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: var(--text-light);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+}
+
+.clean-card form button[type="submit"] {
+    min-height: 44px;
+    padding: 11px 18px;
+    font-weight: 700;
+}
+
+.btn-primary:hover,
+.primary-btn:hover,
+.dark-btn:hover,
+.react-btn-primary:hover,
+.primary-home-btn:hover,
+.clean-card form button[type="submit"]:hover {
+
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--text-light);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+    background: var(--surface-soft);
+    color: var(--primary);
+}
+
+.btn-secondary:hover {
+    background: #D9C8E0;
+}
+
+.btn-outline,
+.auth-btn:not(.primary-home-btn) {
+    background: var(--surface);
+    border-color: var(--input-border);
+    color: var(--primary);
+}
+
+.btn-outline:hover,
+.auth-btn:not(.primary-home-btn):hover {
+    background: var(--surface-soft);
+}
+
+.btn:active,
+.btn-primary:active,
+.btn-secondary:active,
+.btn-outline:active {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* ==================================================
+   05. CARD COMPONENTS
+   ================================================== */
+
+.clean-card,
+.ui-card,
+.panel-card,
+.metric-card,
+.stat-card,
+.doctor-card,
+.login-card,
+.react-card {
+
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.clean-card,
+.ui-card {
+    padding: var(--space-6);
+}
+
+.card-heading {
+    margin: 0 0 8px;
+    font-size: var(--font-lg);
+    font-weight: 700;
+}
+
+.card-description {
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
+}
+
+.hover-lift {
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+
+/* ==================================================
+   06. FORM COMPONENTS
+   ================================================== */
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label,
+.form-field label,
+.clean-card form label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+.form-control,
+.simple-grid-2 input,
+.simple-grid-2 select,
+.clean-card textarea,
+.field-block input,
+.react-input {
+
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+
+    background: var(--surface);
+    color: var(--text-primary);
+
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-sm);
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.form-control:focus,
+.simple-grid-2 input:focus,
+.simple-grid-2 select:focus,
+.clean-card textarea:focus,
+.field-block input:focus,
+.react-input:focus {
+
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(96, 57, 110, 0.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #817287;
+}
+
+textarea.form-control,
+.clean-card textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-help {
+    font-size: var(--font-xs);
+    color: var(--text-secondary);
+}
+
+.required-mark {
+    color: var(--danger);
+}
+
+.errorlist {
+    margin: 6px 0;
+    padding-left: 18px;
+    color: var(--danger);
+    font-size: var(--font-sm);
+}
+
+
+/* ==================================================
+   07. STATUS COMPONENTS
+   ================================================== */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: var(--font-xs);
+    font-weight: 700;
+}
+
+.status-scheduled {
+    background: var(--surface-soft);
+    color: var(--primary);
+}
+
+.status-success {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.status-warning {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.status-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+
+/* ==================================================
+   08. NOTIFICATION COMPONENTS
+   ================================================== */
+
+.alert {
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-md);
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+.alert-success {
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid #B8DDC7;
+}
+
+.alert-warning {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.alert-error {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid #F2C7CD;
+}
+
+.alert-info {
+    background: var(--surface-soft);
+    color: var(--primary);
+}
+
+
+/* ==================================================
+   09. TABLE COMPONENTS
+   ================================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.simple-table,
+.ui-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.simple-table th,
+.ui-table th {
+    padding: 14px 16px;
+    background: var(--background);
+    color: var(--text-secondary);
+    font-size: var(--font-xs);
+    font-weight: 700;
+    text-align: left;
+}
+
+.simple-table td,
+.ui-table td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: var(--font-sm);
+}
+
+.simple-table tbody tr:hover,
+.ui-table tbody tr:hover {
+    background: var(--background);
+}
+
+
+/* ==================================================
+   10. EXISTING NAVIGATION OVERRIDES
+   ================================================== */
+
+.top-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.brand,
+.big,
+.login-brand {
+    color: var(--primary);
+}
+
+.main-nav a {
+    color: var(--text-secondary);
+    transition:
+        background var(--transition-normal),
+        color var(--transition-normal);
+}
+
+.main-nav a:hover {
+    background: var(--surface-soft);
+    color: var(--primary);
+}
+
+.main-nav a.is-active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--text-light);
+}
+
+.home-hero-copy {
+    background: var(--surface);
+    border-color: var(--border-color);
+    border-radius: var(--radius-xl);
+}
+
+.role-pill.is-active {
+    background: var(--surface-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* ==================================================
+   11. 3D ILLUSTRATION UTILITIES
+   ================================================== */
+
+.illustration-3d {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+
+.illustration-small {
+    max-width: 140px;
+}
+
+.illustration-large {
+    max-width: 460px;
+}
+
+.illustration-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ==================================================
+   12. ANIMATION KEYFRAMES
+   ================================================== */
+
+@keyframes med-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes med-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes med-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes med-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes med-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+
+/* ==================================================
+   13. REUSABLE ANIMATION CLASSES
+   ================================================== */
+
+.animate-fade {
+    animation: med-fade-in 400ms ease both;
+}
+
+.animate-slide-up {
+    animation: med-slide-up 500ms ease both;
+}
+
+.animate-float {
+    animation: med-float 4s ease-in-out 1;
+}
+
+.animate-scale {
+    animation: med-scale-in 300ms ease both;
+}
+
+.delay-1 {
+    animation-delay: 80ms;
+}
+
+.delay-2 {
+    animation-delay: 160ms;
+}
+
+.delay-3 {
+    animation-delay: 240ms;
+}
+
+.delay-4 {
+    animation-delay: 320ms;
+}
+
+.skeleton {
+    border-radius: var(--radius-sm);
+    background: linear-gradient(
+        90deg,
+        #E7DDEB 25%,
+        #F6F3F7 50%,
+        #E7DDEB 75%
+    );
+    background-size: 200% 100%;
+    animation: med-shimmer 1.8s linear infinite;
+}
+
+
+/* ==================================================
+   14. RESPONSIVE FOUNDATION
+   ================================================== */
+
+@media (max-width: 768px) {
+
+    :root {
+        --space-6: 18px;
+        --space-8: 24px;
+    }
+
+    .clean-card,
+    .ui-card {
+        padding: 18px;
+    }
+
+    .page-heading {
+        font-size: 1.5rem;
+    }
+
+    .illustration-large {
+        max-width: 300px;
+    }
+
+    .simple-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .simple-table th,
+    .simple-table td,
+    .ui-table th,
+    .ui-table td {
+        padding: 12px;
+    }
+}
+
+
+/* ==================================================
+   15. ACCESSIBILITY — REDUCED MOTION
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .hover-lift:hover,
+    .btn:active,
+    .btn-primary:active,
+    .btn-secondary:active,
+    .btn-outline:active {
+        transform: none !important;
+    }
+}
+
+/* ==================================================
+   16. SHARED APPLICATION LAYOUT
+   ================================================== */
+
+.med-layout {
+    display: grid;
+    grid-template-columns:
+        var(--sidebar-width) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.med-main {
+    min-width: 0;
+}
+
+.med-main .app-shell {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.med-main .page-wrap {
+    gap: 20px;
+}
+
+.med-main .page-wrap h1 {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: 800;
+}
+
+
+/* ==================================================
+   17. PROFESSIONAL SIDEBAR
+   ================================================== */
+
+.med-sidebar {
+    position: sticky;
+    top: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    height: 100vh;
+    padding: 26px 16px 20px;
+
+    background: var(--primary-dark);
+    color: var(--text-light);
+
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) transparent;
+}
+
+
+/* Brand */
+
+.med-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 6px;
+
+    color: inherit;
+    text-decoration: none;
+}
+
+.med-brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+
+    background: var(--accent);
+    color: white;
+
+    border-radius: 12px;
+}
+
+.med-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.med-brand-text strong {
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.06em;
+}
+
+.med-brand-text small {
+    font-size: 0.59rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--text-inverse-muted);
+}
+
+
+/* Navigation */
+
+.med-navigation {
+    flex: 1;
+    margin-top: 34px;
+}
+
+.med-nav-group {
+    display: grid;
+    gap: 5px;
+    margin-bottom: 25px;
+}
+
+.med-nav-label {
+    margin: 0 12px 8px;
+
+    color: var(--text-inverse-muted);
+
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.med-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 44px;
+    padding: 11px 14px;
+
+    color: #E7DDEB;
+    border-radius: 9px;
+
+    font-size: 0.86rem;
+    font-weight: 500;
+
+    transition:
+        background var(--transition-normal),
+        color var(--transition-normal);
+}
+
+.med-nav-link svg {
+    flex-shrink: 0;
+}
+
+.med-nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+.med-nav-link.is-active {
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+}
+
+.med-sidebar a:focus-visible,
+.med-sidebar button:focus-visible {
+    outline-color: #E7DDEB;
+}
+
+
+/* ==================================================
+   18. SIDEBAR ACCOUNT AND LOGOUT
+   ================================================== */
+
+.med-sidebar-footer {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.med-account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 6px 16px;
+}
+
+.med-avatar {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+
+    background: var(--accent);
+    color: white;
+
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.med-account-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.med-account-copy strong {
+    font-size: 0.83rem;
+    font-weight: 700;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.med-account-copy small {
+    color: var(--text-inverse-muted);
+    font-size: 0.72rem;
+}
+
+.med-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 11px 14px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--text-inverse-muted);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    transition:
+        background var(--transition-normal),
+        color var(--transition-normal);
+}
+
+.med-logout:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+
+/* ==================================================
+   19. TOP HEADER
+   ================================================== */
+
+.med-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    min-height: var(--header-height);
+    padding: 14px 32px;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.med-topbar-title {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.med-topbar-title small {
+    color: var(--text-secondary);
+
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.med-topbar-title strong {
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.med-topbar-account {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.med-header-avatar {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+
+    background: var(--surface-soft);
+    color: var(--primary);
+
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.med-topbar-account div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.med-topbar-account strong {
+    font-size: 0.83rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.med-topbar-account small {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+}
+
+
+/* ==================================================
+   20. PUBLIC NAVIGATION
+   ================================================== */
+
+.med-public {
+    min-height: 100vh;
+}
+
+.med-public-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 18px clamp(20px, 5vw, 72px);
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.med-public-header .med-brand {
+    color: var(--primary);
+}
+
+.med-public-header .med-brand-text small {
+    color: var(--text-secondary);
+}
+
+.med-public .app-shell {
+    min-height: 0;
+}
+
+.med-public .login-stage {
+    min-height: calc(100vh - 125px);
+}
+
+
+/* ==================================================
+   21. RESPONSIVE APPLICATION LAYOUT
+   ================================================== */
+
+@media (max-width: 1100px) {
+
+    :root {
+        --sidebar-width: 220px;
+    }
+
+    .med-main .app-shell {
+        padding: 24px;
+    }
+
+    .med-topbar {
+        padding: 14px 24px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .med-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .med-sidebar {
+        position: static;
+        height: auto;
+        padding: 18px;
+    }
+
+    .med-navigation {
+        margin-top: 22px;
+    }
+
+    .med-nav-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+
+    .med-nav-label {
+        width: 100%;
+        margin-left: 6px;
+    }
+
+    .med-nav-link {
+        padding: 10px;
+        gap: 7px;
+        font-size: 0.8rem;
+    }
+
+    .med-sidebar-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .med-account {
+        padding-bottom: 0;
+        min-width: 0;
+    }
+
+    .med-logout {
+        width: auto;
+    }
+
+    .med-topbar {
+        position: static;
+        padding: 14px 18px;
+    }
+
+    .med-main .app-shell {
+        padding: 20px 16px;
+    }
+
+    .med-public-header {
+        padding: 14px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .med-brand-text strong {
+        font-size: 1.2rem;
+    }
+
+    .med-brand-text small {
+        font-size: 0.52rem;
+    }
+
+    .med-topbar-account div {
+        display: none;
+    }
+
+    .med-main .app-shell {
+        padding: 18px 12px;
+    }
+
+    .med-public-header .btn {
+        padding: 9px 12px;
+        font-size: 0.75rem;
+    }
+}
+
+/* ==================================================
+   25. PREMIUM AUBERGINE LANDING PAGE
+   ================================================== */
+
+.med-home {
+    display: grid;
+    gap: 64px;
+    width: 100%;
+    min-width: 0;
+    padding: 24px 0;
+}
+
+
+/* Hero Section */
+
+.med-home-hero {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.15fr) minmax(0, 1fr);
+
+    align-items: center;
+    gap: 48px;
+
+    min-height: 440px;
+    padding: clamp(24px, 5vw, 64px);
+
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+}
+
+.med-home-copy {
+    min-width: 0;
+}
+
+.home-tag {
+    display: inline-flex;
+    padding: 8px 12px;
+
+    background: var(--surface-soft);
+    color: var(--primary);
+
+    border-radius: 8px;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.med-home-copy h1 {
+    margin: 24px 0;
+
+    color: var(--primary-dark);
+    font-size: clamp(2rem, 4.5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+}
+
+.med-home-copy h1 span {
+    display: block;
+    color: var(--accent);
+}
+
+.med-home-copy p {
+    max-width: 540px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.med-home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+
+/* 3D Hero Illustration */
+
+.med-home-art {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    place-items: center;
+
+    min-width: 0;
+    min-height: 280px;
+}
+
+.home-art-circle {
+    position: absolute;
+    z-index: -1;
+
+    width: 90%;
+    max-width: 360px;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #E7DDEB 0%,
+        #F6F3F7 70%
+    );
+}
+
+.med-home-illustration {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+
+    object-fit: contain;
+    user-select: none;
+}
+
+
+/* Features Section */
+
+.med-home-features {
+    display: grid;
+    gap: 32px;
+    scroll-margin-top: 90px;
+}
+
+.home-section-heading {
+    text-align: center;
+}
+
+.home-section-heading h2 {
+    margin: 12px 0;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800;
+}
+
+.home-section-heading p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+}
+
+.home-feature-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.home-feature-card {
+    min-width: 0;
+    padding: 28px;
+
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.home-feature-card img {
+    display: block;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 18px;
+    object-fit: contain;
+}
+
+.home-feature-card h3 {
+    margin: 0 0 10px;
+
+    color: var(--primary-dark);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.home-feature-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+
+/* Call to Action */
+
+.home-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+
+    padding: 36px;
+
+    background: linear-gradient(
+        120deg,
+        #41214E,
+        #60396E
+    );
+
+    border-radius: var(--radius-xl);
+    color: white;
+}
+
+.home-cta h2 {
+    margin: 0 0 8px;
+    color: white;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+.home-cta p {
+    margin: 0;
+    color: #E7DDEB;
+}
+
+.home-cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 12px 20px;
+
+    background: white;
+    color: var(--primary);
+
+    border-radius: var(--radius-sm);
+
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    transition:
+        background var(--transition-normal),
+        transform var(--transition-normal);
+}
+
+.home-cta-button:hover {
+    background: var(--surface-soft);
+    transform: translateY(-2px);
+}
+
+
+/* Footer */
+
+.med-home-footer {
+    padding: 24px 0;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.med-home-footer strong {
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.med-home-footer p {
+    margin: 6px 0 16px;
+    font-size: 0.85rem;
+}
+
+.med-home-footer small {
+    font-size: 0.75rem;
+}
+
+
+/* ==================================================
+   26. RESPONSIVE LANDING PAGE
+   ================================================== */
+
+@media (max-width: 1200px) {
+
+    .med-home {
+        gap: 48px;
+    }
+
+    .med-home-hero {
+        gap: 28px;
+        min-height: 0;
+    }
+
+    .home-feature-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    .med-home {
+        gap: 36px;
+        padding: 12px 0;
+    }
+
+    .med-home-hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 28px;
+        text-align: center;
+    }
+
+    .med-home-copy p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .med-home-actions {
+        justify-content: center;
+    }
+
+    .med-home-art {
+        min-height: 0;
+    }
+
+    .med-home-illustration {
+        max-width: 280px;
+    }
+
+    .home-art-circle {
+        max-width: 240px;
+    }
+
+    .home-feature-card {
+        padding: 20px;
+    }
+
+    .home-cta {
+        padding: 28px;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .med-home-hero {
+        padding: 22px 18px;
+    }
+
+    .med-home-copy h1 {
+        font-size: 2rem;
+    }
+
+    .med-home-copy p {
+        font-size: 0.9rem;
+    }
+
+    .home-tag {
+        font-size: 0.6rem;
+    }
+
+    .med-home-actions {
+        flex-direction: column;
+    }
+
+    .med-home-actions .btn {
+        width: 100%;
+    }
+
+    .med-home-illustration {
+        max-width: 220px;
+    }
+
+    .home-feature-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .home-feature-card {
+        text-align: center;
+    }
+
+    .home-feature-card img {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .home-cta-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-cta-button:hover {
+        transform: none;
+    }
+}
